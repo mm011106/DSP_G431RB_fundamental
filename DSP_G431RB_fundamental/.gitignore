@@ -1,0 +1,15 @@
+# STM32CubeIDE / Eclipse の不要ファイル設定
+.settings/
+Debug/
+Release/
+*.o
+*.su
+*.d
+*.map
+*.elf
+*.hex
+*.bin
+
+# OSの一時ファイル
+.DS_Store
+Thumbs.db
