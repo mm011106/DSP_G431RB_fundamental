@@ -55,7 +55,9 @@
 /* USER CODE END 0 */
 
 /* External variables --------------------------------------------------------*/
-
+extern DMA_HandleTypeDef hdma_spi1_rx;
+extern DMA_HandleTypeDef hdma_tim1_ch1;
+extern DMA_HandleTypeDef hdma_tim1_up;
 /* USER CODE BEGIN EV */
 
 /* USER CODE END EV */
@@ -197,6 +199,77 @@ void SysTick_Handler(void)
 /* For the available peripheral interrupt handler names,                      */
 /* please refer to the startup file (startup_stm32g4xx.s).                    */
 /******************************************************************************/
+
+/**
+  * @brief This function handles DMA1 channel1 global interrupt.
+  */
+void DMA1_Channel1_IRQHandler(void)
+{
+  /* USER CODE BEGIN DMA1_Channel1_IRQn 0 */
+
+  /* USER CODE END DMA1_Channel1_IRQn 0 */
+  HAL_DMA_IRQHandler(&hdma_tim1_ch1);
+  /* USER CODE BEGIN DMA1_Channel1_IRQn 1 */
+
+  /* USER CODE END DMA1_Channel1_IRQn 1 */
+}
+
+/**
+  * @brief This function handles DMA1 channel2 global interrupt.
+  */
+void DMA1_Channel2_IRQHandler(void)
+{
+  /* USER CODE BEGIN DMA1_Channel2_IRQn 0 */
+	/* 1. 転送完了フラグ (TCIF2) の確認 [1][2] */
+	    /* DMA1->ISR レジスタのビット5がチャネル2の転送完了を示す */
+	    if (DMA1->ISR & DMA_ISR_TCIF2)
+	    {
+	        /* 2. 計測用GPIO (PA4) を即座に High にする [3][4] */
+	        /* BSRRレジスタへの書き込みはアトミックに行われる */
+	        FLAG_PA4_GPIO_Port->BSRR = FLAG_PA4_Pin;
+
+	        /* 3. 転送完了フラグそのた割り込みがかかるフラグをすべてクリア*/
+	        /* DMA1->IFCR レジスタに 1 を書き込むことでフラグをリセット */
+//	        DMA1->IFCR = DMA_IFCR_CTCIF2;
+	        DMA1->IFCR = DMA_IFCR_CGIF2;
+
+	        /* ------------------------------------------------------ */
+	        /* 4. ここで直接、信号処理のコードを記述する、または高速な関数を呼ぶ */
+	        /* ------------------------------------------------------ */
+	        // fast_signal_processing();
+
+	        /* 処理が終わったら、メインループ等での検知用にフラグを立てる */
+	         spi1_rx_status = SPI_RX_COMPLETED;
+
+	    }
+
+	    /* 必要に応じて、エラーフラグ (TEIF2) のチェックもここで行う [2] */
+	    if (DMA1->ISR & DMA_ISR_TEIF2)
+	    {
+	        DMA1->IFCR = DMA_IFCR_CTEIF2; // エラーフラグをクリア
+	        // エラーハンドリング
+	    }
+
+  /* USER CODE END DMA1_Channel2_IRQn 0 */
+  HAL_DMA_IRQHandler(&hdma_spi1_rx);
+  /* USER CODE BEGIN DMA1_Channel2_IRQn 1 */
+
+  /* USER CODE END DMA1_Channel2_IRQn 1 */
+}
+
+/**
+  * @brief This function handles DMA1 channel3 global interrupt.
+  */
+void DMA1_Channel3_IRQHandler(void)
+{
+  /* USER CODE BEGIN DMA1_Channel3_IRQn 0 */
+
+  /* USER CODE END DMA1_Channel3_IRQn 0 */
+  HAL_DMA_IRQHandler(&hdma_tim1_up);
+  /* USER CODE BEGIN DMA1_Channel3_IRQn 1 */
+
+  /* USER CODE END DMA1_Channel3_IRQn 1 */
+}
 
 /**
   * @brief This function handles EXTI line[15:10] interrupts.

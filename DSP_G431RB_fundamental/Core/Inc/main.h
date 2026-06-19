@@ -39,11 +39,19 @@ extern "C" {
 
 /* Exported types ------------------------------------------------------------*/
 /* USER CODE BEGIN ET */
-
+typedef enum {
+    SPI_RX_IDLE = 0,
+    SPI_RX_COMPLETED,
+    SPI_RX_PROCESSING,
+    SPI_RX_ERROR
+} SPI_RxStatus_t;
 /* USER CODE END ET */
 
 /* Exported constants --------------------------------------------------------*/
 /* USER CODE BEGIN EC */
+
+/* extern を付けることで「実体は別の場所（main.c）にある」ことを伝えます */
+extern volatile SPI_RxStatus_t spi1_rx_status;
 
 /* USER CODE END EC */
 
@@ -70,6 +78,14 @@ void Error_Handler(void);
 #define RCC_OSC_IN_GPIO_Port GPIOF
 #define RCC_OSC_OUT_Pin GPIO_PIN_1
 #define RCC_OSC_OUT_GPIO_Port GPIOF
+#define ADC_Conv_Pin GPIO_PIN_0
+#define ADC_Conv_GPIO_Port GPIOC
+#define DAC_LD_Pin GPIO_PIN_1
+#define DAC_LD_GPIO_Port GPIOC
+#define FLAG_PA4_Pin GPIO_PIN_4
+#define FLAG_PA4_GPIO_Port GPIOA
+#define LD2_Pin GPIO_PIN_12
+#define LD2_GPIO_Port GPIOA
 #define T_SWDIO_Pin GPIO_PIN_13
 #define T_SWDIO_GPIO_Port GPIOA
 #define T_SWCLK_Pin GPIO_PIN_14
@@ -78,6 +94,7 @@ void Error_Handler(void);
 #define T_SWO_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
+
 
 /* USER CODE END Private defines */
 
