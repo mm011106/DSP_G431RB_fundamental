@@ -139,6 +139,9 @@ int main(void)
   /* これにより比較一致イベントが発生するたびにDMAが駆動される */
   //　　ADCデータ転送タイミングはTIM1のCCイベント
 
+  uint32_t dummy_read = SPI1->DR;
+  (void)dummy_read; // 未使用変数警告の抑制
+
   __HAL_TIM_ENABLE_DMA(&htim1, TIM_DMA_CC1);
   //  DACデータ送信タイミングはTIM1のUpdateイベント
   __HAL_TIM_ENABLE_DMA(&htim1, TIM_DMA_UPDATE);
@@ -175,18 +178,17 @@ int main(void)
 
   while (1)
   {
-
-    /* USER CODE END WHILE */
-
 	  if (spi1_rx_status == SPI_RX_COMPLETED) {
 		/* PA4をLowにする（メインループでの検知タイミング） */
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_RESET);
+//		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_RESET);
 		// 処理を開始する前に「処理中」や「待機中」に状態を遷移させる
 		spi1_rx_status = SPI_RX_IDLE;
 
 		// 信号処理の実行
 		HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
 	  }
+
+    /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
   }

@@ -240,6 +240,8 @@ void DMA1_Channel2_IRQHandler(void)
 
 	        /* 処理が終わったら、メインループ等での検知用にフラグを立てる */
 	         spi1_rx_status = SPI_RX_COMPLETED;
+//	         フラグポートをLowにする。これで短いパルスが出るはず
+	         FLAG_PA4_GPIO_Port->BSRR = (uint32_t)FLAG_PA4_Pin << 16;
 
 	    }
 
